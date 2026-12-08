@@ -1,0 +1,94 @@
+{
+  "configuration_id": "study05-2d-parametric-v1",
+  "feast_version": "1.1.3",
+  "zero_target_source": "modeled",
+  "historical_runs": {
+    "empirical": {
+      "path": "/maiziezhou_lab2/yiru/Final_reproduce/Zenodo/retained_results/05_2d_conditional_transfer",
+      "feast_version": "1.0.6"
+    },
+    "article": {
+      "path": "/maiziezhou_lab2/yiru/Final_reproduce/Zenodo/inputs/05_2d_conditional_transfer/article_comparison",
+      "feast_version": "1.0.2"
+    },
+    "prior_parametric": {
+      "path": "/maiziezhou_lab2/yiru/Final_reproduce/Zenodo/retained_results/05_2d_conditional_transfer_parametric_v1_1_0",
+      "feast_version": "1.1.0"
+    }
+  },
+  "predictions": 13,
+  "primary_pairs": 13,
+  "method_evaluations": 143,
+  "primary_gene_rows": 161007,
+  "current_finite_pearson": 159612,
+  "platform_metrics": [
+    {
+      "dataset": "dlpfc",
+      "metric": "conditional_expression_wasserstein",
+      "tasks": 9,
+      "feast_median": 0.0270425601404306,
+      "baseline_median": 0.0285275131668291,
+      "tasks_favoring_feast": 9
+    },
+    {
+      "dataset": "dlpfc",
+      "metric": "conditional_zero_fraction_wasserstein",
+      "tasks": 9,
+      "feast_median": 0.0279570569424023,
+      "baseline_median": 0.0277307383176989,
+      "tasks_favoring_feast": 5
+    },
+    {
+      "dataset": "dlpfc",
+      "metric": "moran_profile_correlation",
+      "tasks": 9,
+      "feast_median": 0.8347813961161114,
+      "baseline_median": 0.7600864784558976,
+      "tasks_favoring_feast": 9
+    },
+    {
+      "dataset": "dlpfc",
+      "metric": "residual_moran_profile_correlation",
+      "tasks": 9,
+      "feast_median": 0.7231693692509683,
+      "baseline_median": 0.0013814963843943,
+      "tasks_favoring_feast": 9
+    },
+    {
+      "dataset": "merfish",
+      "metric": "conditional_expression_wasserstein",
+      "tasks": 4,
+      "feast_median": 0.04480524523468195,
+      "baseline_median": 0.04688147017464085,
+      "tasks_favoring_feast": 4
+    },
+    {
+      "dataset": "merfish",
+      "metric": "conditional_zero_fraction_wasserstein",
+      "tasks": 4,
+      "feast_median": 0.01185383194902825,
+      "baseline_median": 0.012063493445372,
+      "tasks_favoring_feast": 2
+    },
+    {
+      "dataset": "merfish",
+      "metric": "moran_profile_correlation",
+      "tasks": 4,
+      "feast_median": 0.8903509353150207,
+      "baseline_median": 0.7221275983650638,
+      "tasks_favoring_feast": 4
+    },
+    {
+      "dataset": "merfish",
+      "metric": "residual_moran_profile_correlation",
+      "tasks": 4,
+      "feast_median": 0.7874231279343914,
+      "baseline_median": -0.014829297444155651,
+      "tasks_favoring_feast": 4
+    }
+  ],
+  "draw": 0,
+  "draw_seed": 2026,
+  "draw_stream_tasks": 13,
+  "unclipped_log1p_max": 4.736198448394496
+}

@@ -1,0 +1,59 @@
+seed: 2026
+feast_version: 1.1.3
+alterations:
+- baseline
+- mean_0.5
+- variance_2.0
+- sparsity_0.5
+angles:
+- 5
+- 15
+- 25
+- 35
+- 45
+- 60
+- 75
+geometry_tolerance: 1.0e-08
+rotation:
+  plate_bounds_source: reference_spatial_min_max
+  pivot_half_extent_fraction: 0.5
+  crop_inclusive: true
+  expected_retained_spots:
+    5: 3532
+    15: 3397
+    25: 3144
+    35: 2918
+    45: 2691
+    60: 2384
+    75: 2058
+simulation:
+  min_cells: 30
+  parameter_mode: hungarian
+  spatial_mode: reference_rank
+  assignment_solver: scipy
+  assignment_blocks: false
+  ppf_method: interp
+  beta_n_jobs: 4
+  beta_early_stopping_patience: 2
+  convert_n_jobs: 4
+alteration_parameters:
+  baseline:
+    type: baseline
+    fold_change: 1.0
+  mean_0.5:
+    type: mean
+    fold_change: 0.5
+  variance_2.0:
+    type: variance
+    fold_change: 2.0
+  sparsity_0.5:
+    type: sparsity_logit
+    logit_shift: -0.6931471805599453
+spateo:
+  device: '0'
+  dissimilarity: cos
+  representation: X_pca
+  min_cells: 1
+  max_iter: 200
+  svi_mode: true
+  mapping_negative_tolerance: 1.0e-10

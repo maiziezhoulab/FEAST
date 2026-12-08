@@ -1,0 +1,100 @@
+configuration_id: study05-2d-parametric-v1
+required_feast_version: "1.1.0"
+public_seed: 2026
+datasets:
+  dlpfc:
+    artifact_prefix: DLPFC
+    annotation_key: ground_truth
+    slices:
+    - '151670'
+    - '151675'
+    - '151676'
+    directions:
+    - - '151670'
+      - '151675'
+    - - '151675'
+      - '151670'
+    - - '151670'
+      - '151676'
+    - - '151676'
+      - '151670'
+    - - '151675'
+      - '151676'
+    - - '151676'
+      - '151675'
+    gene_panel:
+      rule: sorted_exact_intersection_across_dataset_slices
+      expected_genes: 17391
+  merfish:
+    artifact_prefix: MERFISH
+    annotation_key: class
+    slices:
+    - Zhuang-ABCA-1.006
+    - Zhuang-ABCA-1.007
+    directions:
+    - - Zhuang-ABCA-1.006
+      - Zhuang-ABCA-1.007
+    - - Zhuang-ABCA-1.007
+      - Zhuang-ABCA-1.006
+    gene_panel:
+      rule: sorted_exact_intersection_across_dataset_slices
+      expected_genes: 1122
+assignment_randomness: [0.3]
+primary_assignment_randomness: 0.3
+expected_cross_slice_jobs: 8
+expected_mask_half_jobs: 5
+expected_jobs: 13
+generation:
+  method: simulate_local_references
+  n_references: 1
+  min_positions: 20
+  batch_sd: 0.0
+label_support:
+  min_source_spots: 20
+  policy: retain_target_labels_with_minimum_source_support
+mask_half:
+  split_axis: 0
+  split_quantile: 0.5
+  observed_relation: less_than_or_equal
+  masked_relation: greater_than
+  assignment_randomness: 0.3
+  direction: low_x_to_high_x
+target_expression_policy: evaluation_only_never_loaded_by_generation
+blueprint:
+  spot_id_column: target_obs_id
+  allowed_metadata:
+  - target_obs_id
+  - conditional_label
+  - domain
+coordinates:
+  reference_key: spatial
+  target_key: spatial
+  dimensions: 2
+  remove_reference_keys:
+  - spatial_3d
+reference_fit:
+  min_gene_spots: 0
+  min_gene_mean: 0.0
+  max_gene_zero_prop: 1.0
+  boundary_neighbors: 6
+transport:
+  transport_backend: numpy
+  transport_device: cpu
+  transport_dtype: float64
+  epsilon: 0.05
+  sinkhorn_iter: 1000
+  sinkhorn_tol: 1.0e-05
+  unbalanced_transport: true
+  reg_m: 5.0
+  transport_nonconvergence: raise
+  geometry_weight: 1.0
+  boundary_weight: 0.25
+  latent_clip_eps: 1.0e-06
+  gene_chunk_size: 512
+  max_transport_pairs: 25000000
+scoring:
+  configuration_id: study05-two-dataset-conditional-scores-v2
+  neighbors_including_self: 6
+  gene_chunk_size: 256
+  variance_ddof: 0
+  zero_definition: counts_less_than_or_equal_to_zero

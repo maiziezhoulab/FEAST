@@ -1,0 +1,486 @@
+{
+  "created_utc": "2026-12-01T16:22:42.679703+00:00",
+  "entry_point": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/prepare_ccc_figure5.py",
+  "config": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/config.json",
+  "input_root": "/maiziezhou_lab2/yiru/Final_reproduce/Zenodo/results/07_3d_transfer/ccc",
+  "sources": {
+    "GSM8323035_E14M_1_2D": {
+      "final_h5ad": "GSM8323035_E14M_1_2D/GSM8323035_E14M_1_2D_adata.h5ad",
+      "raw_h5ad_included": true,
+      "run_settings": {
+        "created_utc": "2026-11-04T15:24:00.039644+00:00",
+        "entry_point": "/maiziezhou_lab2/yiru/FEAST_reproduce/07_3d_transfer/ccc_rerun/LOT.py",
+        "dataset": "GSM8323035_E14M_1_2D",
+        "smoke_test_only": false,
+        "n_positions": 199253,
+        "input": {
+          "input": "/maiziezhou_lab2/yiru/Datasets/Processed/GSE269617/h5ad_region_annotated/GSM8323035_E14M_1.h5ad",
+          "spatial_key": "spatial",
+          "coordinate_scale_to_mm": 0.001,
+          "dimensions": 2,
+          "region_key": "region",
+          "exclude_region": "Other",
+          "source_stage": "E14",
+          "target_stage": null
+        },
+        "normalization_target_sum": 100.0,
+        "normalization_input": "layers/counts",
+        "n_features": 550,
+        "retain_blank_controls": true,
+        "candidate_LR_count": 85,
+        "candidate_filter": "fixed 85; no per-input prevalence filtering",
+        "cluster_permutations": 100,
+        "pvalue_filter_for_network": "none",
+        "seed": 0,
+        "preflight": {
+          "input": "/maiziezhou_lab2/yiru/Datasets/Processed/GSE269617/h5ad_region_annotated/GSM8323035_E14M_1.h5ad",
+          "n_input": 222601,
+          "n_excluded_Other": 23348,
+          "n_analyzed": 199253,
+          "n_features": 550,
+          "n_blank_features": 50,
+          "region_sizes_before_exclusion": {
+            "DorsalVZ": 47583,
+            "VentralVZ": 31203,
+            "CP": 29077,
+            "GE": 27327,
+            "Other": 23348,
+            "BT": 22518,
+            "Septum": 14925,
+            "IZ": 14142,
+            "SeptalVZ": 12478
+          },
+          "coordinate_scale_to_mm": 0.001,
+          "coordinate_dimensions": 2,
+          "head_nearest_neighbor_median_mm": 0.0034274054591778734,
+          "all_85_LR_components_present": true,
+          "source_configuration_id": "observed MERFISH",
+          "feast_version": "not applicable"
+        },
+        "model": "custom ComFlow with receptor-TF scores, not stock COMMOT spatial_communication",
+        "comflow_source": "/maiziezhou_lab2/yiru/FEAST_reproduce/07_3d_transfer/ccc_rerun/vendor/comflow/tools/_spatial_communication.py",
+        "settings": {
+          "distance_threshold_mm": 0.035,
+          "co_exp_ratio": 0.01,
+          "heteromeric": true,
+          "heteromeric_rule": "min",
+          "heteromeric_delimiter": "_",
+          "species": "Mouse",
+          "database_name": "User_db",
+          "pathway_sum": true,
+          "solver": {
+            "cot_eps_p": 0.1,
+            "cot_eps_mu": null,
+            "cot_eps_nu": null,
+            "cot_rho": 10.0,
+            "cot_lam": 10.0,
+            "cot_nitermax": 10000,
+            "cot_weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "cost_type": "euc",
+            "smooth": false
+          }
+        },
+        "self_policy": "retain same-position terms in inference; exclude i=j from regional W and network metrics",
+        "output_stage": "complete",
+        "runtime_seconds": 4146.7814398519695
+      }
+    },
+    "E15.5_3D": {
+      "final_h5ad": "E15.5_3D/E15.5_3D_adata.h5ad",
+      "raw_h5ad_included": true,
+      "run_settings": {
+        "created_utc": "2026-11-30T14:14:33.148992+00:00",
+        "entry_point": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/LOT.py",
+        "dataset": "E15.5_3D",
+        "smoke_test_only": false,
+        "n_positions": 2330927,
+        "input": {
+          "input": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E15.5_FEAST_3D.h5ad",
+          "spatial_key": "spatial_3d",
+          "coordinate_scale_to_mm": 1.0,
+          "dimensions": 3,
+          "region_key": "region",
+          "exclude_region": null,
+          "source_stage": "E14",
+          "target_stage": "E15.5"
+        },
+        "normalization_target_sum": 100.0,
+        "normalization_input": "layers/counts",
+        "n_features": 550,
+        "retain_blank_controls": true,
+        "candidate_LR_count": 85,
+        "candidate_filter": "fixed 85; no per-input prevalence filtering",
+        "cluster_permutations": 100,
+        "pvalue_filter_for_network": "none",
+        "seed": 0,
+        "preflight": {
+          "input": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E15.5_FEAST_3D.h5ad",
+          "n_input": 2330927,
+          "n_excluded_Other": 0,
+          "n_analyzed": 2330927,
+          "n_features": 550,
+          "n_blank_features": 50,
+          "region_sizes_before_exclusion": {
+            "GE": 589975,
+            "BT": 501252,
+            "CP": 464793,
+            "IZ": 307796,
+            "DorsalVZ": 287736,
+            "Septum": 135839,
+            "VentralVZ": 34712,
+            "SeptalVZ": 8824
+          },
+          "coordinate_scale_to_mm": 1.0,
+          "coordinate_dimensions": 3,
+          "head_nearest_neighbor_median_mm": 0.019999999552965164,
+          "all_85_LR_components_present": true,
+          "source_configuration_id": "study07-two-reference-float32-male-v1",
+          "feast_version": "1.1.3"
+        },
+        "model": "custom ComFlow with receptor-TF scores, not stock COMMOT spatial_communication",
+        "comflow_source": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/vendor/comflow/tools/_spatial_communication.py",
+        "settings": {
+          "distance_threshold_mm": 0.035,
+          "co_exp_ratio": 0.01,
+          "heteromeric": true,
+          "heteromeric_rule": "min",
+          "heteromeric_delimiter": "_",
+          "species": "Mouse",
+          "database_name": "User_db",
+          "pathway_sum": true,
+          "solver": {
+            "cot_eps_p": 0.1,
+            "cot_eps_mu": null,
+            "cot_eps_nu": null,
+            "cot_rho": 10.0,
+            "cot_lam": 10.0,
+            "cot_nitermax": 10000,
+            "cot_weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "cost_type": "euc",
+            "smooth": false
+          }
+        },
+        "self_policy": "retain same-position terms in inference; exclude i=j from regional W and network metrics",
+        "output_stage": "complete",
+        "runtime_seconds": 60814.20051149302
+      }
+    },
+    "GSM8323030_E18M_1_2D": {
+      "final_h5ad": "GSM8323030_E18M_1_2D/GSM8323030_E18M_1_2D_adata.h5ad",
+      "raw_h5ad_included": true,
+      "run_settings": {
+        "created_utc": "2026-11-05T07:25:36.106572+00:00",
+        "entry_point": "/maiziezhou_lab2/yiru/FEAST_reproduce/07_3d_transfer/ccc_rerun/LOT.py",
+        "dataset": "GSM8323030_E18M_1_2D",
+        "smoke_test_only": false,
+        "n_positions": 294142,
+        "input": {
+          "input": "/maiziezhou_lab2/yiru/Datasets/Processed/GSE269617/h5ad_region_annotated/GSM8323030_E18M_1.h5ad",
+          "spatial_key": "spatial",
+          "coordinate_scale_to_mm": 0.001,
+          "dimensions": 2,
+          "region_key": "region",
+          "exclude_region": "Other",
+          "source_stage": "E18",
+          "target_stage": null
+        },
+        "normalization_target_sum": 100.0,
+        "normalization_input": "layers/counts",
+        "n_features": 550,
+        "retain_blank_controls": true,
+        "candidate_LR_count": 85,
+        "candidate_filter": "fixed 85; no per-input prevalence filtering",
+        "cluster_permutations": 100,
+        "pvalue_filter_for_network": "none",
+        "seed": 0,
+        "preflight": {
+          "input": "/maiziezhou_lab2/yiru/Datasets/Processed/GSE269617/h5ad_region_annotated/GSM8323030_E18M_1.h5ad",
+          "n_input": 336706,
+          "n_excluded_Other": 42564,
+          "n_analyzed": 294142,
+          "n_features": 550,
+          "n_blank_features": 50,
+          "region_sizes_before_exclusion": {
+            "GE": 93595,
+            "BT": 61084,
+            "Other": 42564,
+            "CP": 41124,
+            "SeptalVZ": 26652,
+            "IZ": 22491,
+            "DorsalVZ": 21098,
+            "Septum": 15216,
+            "VentralVZ": 12882
+          },
+          "coordinate_scale_to_mm": 0.001,
+          "coordinate_dimensions": 2,
+          "head_nearest_neighbor_median_mm": 0.003810612833141837,
+          "all_85_LR_components_present": true,
+          "source_configuration_id": "observed MERFISH",
+          "feast_version": "not applicable"
+        },
+        "model": "custom ComFlow with receptor-TF scores, not stock COMMOT spatial_communication",
+        "comflow_source": "/maiziezhou_lab2/yiru/FEAST_reproduce/07_3d_transfer/ccc_rerun/vendor/comflow/tools/_spatial_communication.py",
+        "settings": {
+          "distance_threshold_mm": 0.035,
+          "co_exp_ratio": 0.01,
+          "heteromeric": true,
+          "heteromeric_rule": "min",
+          "heteromeric_delimiter": "_",
+          "species": "Mouse",
+          "database_name": "User_db",
+          "pathway_sum": true,
+          "solver": {
+            "cot_eps_p": 0.1,
+            "cot_eps_mu": null,
+            "cot_eps_nu": null,
+            "cot_rho": 10.0,
+            "cot_lam": 10.0,
+            "cot_nitermax": 10000,
+            "cot_weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "cost_type": "euc",
+            "smooth": false
+          }
+        },
+        "self_policy": "retain same-position terms in inference; exclude i=j from regional W and network metrics",
+        "output_stage": "complete",
+        "runtime_seconds": 4271.991119083017
+      }
+    },
+    "E18.5_3D": {
+      "final_h5ad": "E18.5_3D/E18.5_3D_adata.h5ad",
+      "raw_h5ad_included": true,
+      "run_settings": {
+        "created_utc": "2026-11-30T14:14:55.279813+00:00",
+        "entry_point": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/LOT.py",
+        "dataset": "E18.5_3D",
+        "smoke_test_only": false,
+        "n_positions": 5213461,
+        "input": {
+          "input": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E18.5_FEAST_3D.h5ad",
+          "spatial_key": "spatial_3d",
+          "coordinate_scale_to_mm": 1.0,
+          "dimensions": 3,
+          "region_key": "region",
+          "exclude_region": null,
+          "source_stage": "E18",
+          "target_stage": "E18.5"
+        },
+        "normalization_target_sum": 100.0,
+        "normalization_input": "layers/counts",
+        "n_features": 550,
+        "retain_blank_controls": true,
+        "candidate_LR_count": 85,
+        "candidate_filter": "fixed 85; no per-input prevalence filtering",
+        "cluster_permutations": 100,
+        "pvalue_filter_for_network": "none",
+        "seed": 0,
+        "preflight": {
+          "input": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E18.5_FEAST_3D.h5ad",
+          "n_input": 5213461,
+          "n_excluded_Other": 0,
+          "n_analyzed": 5213461,
+          "n_features": 550,
+          "n_blank_features": 50,
+          "region_sizes_before_exclusion": {
+            "IZ": 1393255,
+            "BT": 1212422,
+            "CP": 811965,
+            "GE": 787630,
+            "DorsalVZ": 678790,
+            "Septum": 228767,
+            "VentralVZ": 62612,
+            "SeptalVZ": 38020
+          },
+          "coordinate_scale_to_mm": 1.0,
+          "coordinate_dimensions": 3,
+          "head_nearest_neighbor_median_mm": 0.019999999552965164,
+          "all_85_LR_components_present": true,
+          "source_configuration_id": "study07-two-reference-float32-male-v1",
+          "feast_version": "1.1.3"
+        },
+        "model": "custom ComFlow with receptor-TF scores, not stock COMMOT spatial_communication",
+        "comflow_source": "/maiziezhou_lab2/yiru/Final_reproduce/reproduce_code/07_3d_transfer/ccc_rerun/vendor/comflow/tools/_spatial_communication.py",
+        "settings": {
+          "distance_threshold_mm": 0.035,
+          "co_exp_ratio": 0.01,
+          "heteromeric": true,
+          "heteromeric_rule": "min",
+          "heteromeric_delimiter": "_",
+          "species": "Mouse",
+          "database_name": "User_db",
+          "pathway_sum": true,
+          "solver": {
+            "cot_eps_p": 0.1,
+            "cot_eps_mu": null,
+            "cot_eps_nu": null,
+            "cot_rho": 10.0,
+            "cot_lam": 10.0,
+            "cot_nitermax": 10000,
+            "cot_weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "cost_type": "euc",
+            "smooth": false
+          }
+        },
+        "self_policy": "retain same-position terms in inference; exclude i=j from regional W and network metrics",
+        "output_stage": "complete",
+        "runtime_seconds": 94103.3496783739
+      }
+    }
+  },
+  "region_order": [
+    "DorsalVZ",
+    "IZ",
+    "CP",
+    "VentralVZ",
+    "GE",
+    "SeptalVZ",
+    "Septum",
+    "BT"
+  ],
+  "panels": [
+    [
+      "A",
+      "GSM8323035_E14M_1_2D",
+      "E14",
+      "Observed 2D"
+    ],
+    [
+      "B",
+      "E15.5_3D",
+      "E14",
+      "Reconstructed 3D"
+    ],
+    [
+      "C",
+      "GSM8323030_E18M_1_2D",
+      "E18",
+      "Observed 2D"
+    ],
+    [
+      "D",
+      "E18.5_3D",
+      "E18",
+      "Reconstructed 3D"
+    ]
+  ],
+  "launch": {
+    "status": "passed",
+    "launch": "results/07_3d_transfer/ccc/preflight.json",
+    "matrix_count": 340,
+    "datasets": [
+      {
+        "dataset": "E15.5_3D",
+        "positions": 2330927,
+        "region_counts": {
+          "GE": 589975,
+          "BT": 501252,
+          "CP": 464793,
+          "IZ": 307796,
+          "DorsalVZ": 287736,
+          "Septum": 135839,
+          "VentralVZ": 34712,
+          "SeptalVZ": 8824
+        },
+        "lr_matrices": 85,
+        "max_mass_difference": 3.637978807091713e-12,
+        "bytes": 9109247536,
+        "input": "results/07_3d_transfer/reconstruction/unified/E15.5_FEAST_3D.h5ad",
+        "h5ad": "E15.5_3D/E15.5_3D_adata.h5ad",
+        "run_settings": "E15.5_3D/run_settings.json"
+      },
+      {
+        "dataset": "GSM8323035_E14M_1_2D",
+        "positions": 199253,
+        "region_counts": {
+          "DorsalVZ": 47583,
+          "VentralVZ": 31203,
+          "CP": 29077,
+          "GE": 27327,
+          "BT": 22518,
+          "Septum": 14925,
+          "IZ": 14142,
+          "SeptalVZ": 12478
+        },
+        "lr_matrices": 85,
+        "max_mass_difference": 1.8189894035458565e-12,
+        "bytes": 1138603191,
+        "input": "inputs/07_3d_transfer/GSE269617/h5ad_region_annotated/GSM8323035_E14M_1.h5ad",
+        "h5ad": "GSM8323035_E14M_1_2D/GSM8323035_E14M_1_2D_adata.h5ad",
+        "run_settings": "GSM8323035_E14M_1_2D/run_settings.json"
+      },
+      {
+        "dataset": "E18.5_3D",
+        "positions": 5213461,
+        "region_counts": {
+          "IZ": 1393255,
+          "BT": 1212422,
+          "CP": 811965,
+          "GE": 787630,
+          "DorsalVZ": 678790,
+          "Septum": 228767,
+          "VentralVZ": 62612,
+          "SeptalVZ": 38020
+        },
+        "lr_matrices": 85,
+        "max_mass_difference": 7.275957614183426e-12,
+        "bytes": 21244214446,
+        "input": "results/07_3d_transfer/reconstruction/unified/E18.5_FEAST_3D.h5ad",
+        "h5ad": "E18.5_3D/E18.5_3D_adata.h5ad",
+        "run_settings": "E18.5_3D/run_settings.json"
+      },
+      {
+        "dataset": "GSM8323030_E18M_1_2D",
+        "positions": 294142,
+        "region_counts": {
+          "GE": 93595,
+          "BT": 61084,
+          "CP": 41124,
+          "SeptalVZ": 26652,
+          "IZ": 22491,
+          "DorsalVZ": 21098,
+          "Septum": 15216,
+          "VentralVZ": 12882
+        },
+        "lr_matrices": 85,
+        "max_mass_difference": 9.094947017729282e-13,
+        "bytes": 1564230866,
+        "input": "inputs/07_3d_transfer/GSE269617/h5ad_region_annotated/GSM8323030_E18M_1.h5ad",
+        "h5ad": "GSM8323030_E18M_1_2D/GSM8323030_E18M_1_2D_adata.h5ad",
+        "run_settings": "GSM8323030_E18M_1_2D/run_settings.json"
+      }
+    ]
+  },
+  "network": "W_ab summed over all 85 LR; share W_ab/sum_ab W_ab separately for each dataset; no LR-wise equal weighting.",
+  "self_policy": "Same-position i=j excluded; same-region different-position communication retained as loops.",
+  "filtering": "All positive regional sums retained; no p-value or score threshold filtering.",
+  "validation_scope": "Completed run metadata and sparse regional sums verified against saved LR counts and masses.",
+  "limitations": [
+    "Observed 2D cells and reconstructed 3D voxels differ in density, coverage and geometry; these shares do not establish a pure 3D benefit.",
+    "One observed male PBS image per stage versus a 3D atlas built from five male reference images per stage; not an animal-replicate comparison. These observed images contributed to the reconstruction references, so this is not held-out validation.",
+    "2D labels are marker-based annotation recovery; 3D labels use DevCCF anatomy. Spatial label structure can affect regional connectivity.",
+    "E14/E18 source image labels map to E15.5/E18.5 DevCCF targets; GEO overall design additionally uses E14.5/E18.5.",
+    "Matched-slice reconstructed 2D reinference (state B), eligible-pair opportunity normalization and animal-level validation are not included.",
+    "Custom ComFlow incorporates receptor-TF information; keys retain commot-User_db names. No significance filtering or developmental differential testing.",
+    "Regional edge counts use >0 and can include very small weights; count differences alone do not establish substantial biological connections."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "study05_scores": "results/05_2d_conditional_transfer/scores",
+  "primary_feast_version": "1.1.3",
+  "seed": 2026,
+  "primary_assignment_randomness": 0.3,
+  "jobs": 13,
+  "primary_tasks": 13,
+  "primary_gene_rows": 161007,
+  "pearson_defined": 159612,
+  "pearson_undefined": 1395,
+  "empirical_sensitivity_source": "retained_results/05_2d_conditional_transfer/figure_s4/ar_data.csv",
+  "empirical_feast_version": "1.0.6",
+  "fixed_seed_sensitivity_rows": 40,
+  "primary_support_matches_empirical": true,
+  "task_support": [
+    {
+      "direction": "151675_to_151676",
+      "target_retained_spots": 3431,
+      "target_candidate_spots": 3431,
+      "n_finite_pearson": 17391
+    },
+    {
+      "direction": "151676_to_151675",
+      "target_retained_spots": 3565,
+      "target_candidate_spots": 3565,
+      "n_finite_pearson": 17391
+    },
+    {
+      "direction": "151670_to_151675",
+      "target_retained_spots": 2963,
+      "target_candidate_spots": 3565,
+      "n_finite_pearson": 17390
+    },
+    {
+      "direction": "151675_to_151670",
+      "target_retained_spots": 3480,
+      "target_candidate_spots": 3480,
+      "n_finite_pearson": 17378
+    },
+    {
+      "direction": "151670_to_151676",
+      "target_retained_spots": 2888,
+      "target_candidate_spots": 3431,
+      "n_finite_pearson": 17391
+    },
+    {
+      "direction": "151676_to_151670",
+      "target_retained_spots": 3480,
+      "target_candidate_spots": 3480,
+      "n_finite_pearson": 17388
+    },
+    {
+      "direction": "151670_low_x_to_high_x",
+      "target_retained_spots": 1739,
+      "target_candidate_spots": 1739,
+      "n_finite_pearson": 17127
+    },
+    {
+      "direction": "151675_low_x_to_high_x",
+      "target_retained_spots": 1782,
+      "target_candidate_spots": 1782,
+      "n_finite_pearson": 16732
+    },
+    {
+      "direction": "151676_low_x_to_high_x",
+      "target_retained_spots": 1715,
+      "target_candidate_spots": 1715,
+      "n_finite_pearson": 16936
+    },
+    {
+      "direction": "Zhuang-ABCA-1.006_to_Zhuang-ABCA-1.007",
+      "target_retained_spots": 9660,
+      "target_candidate_spots": 9693,
+      "n_finite_pearson": 1122
+    },
+    {
+      "direction": "Zhuang-ABCA-1.007_to_Zhuang-ABCA-1.006",
+      "target_retained_spots": 10409,
+      "target_candidate_spots": 10442,
+      "n_finite_pearson": 1122
+    },
+    {
+      "direction": "Zhuang-ABCA-1.006_low_x_to_high_x",
+      "target_retained_spots": 5210,
+      "target_candidate_spots": 5221,
+      "n_finite_pearson": 1122
+    },
+    {
+      "direction": "Zhuang-ABCA-1.007_low_x_to_high_x",
+      "target_retained_spots": 4821,
+      "target_candidate_spots": 4846,
+      "n_finite_pearson": 1122
+    }
+  ]
+}

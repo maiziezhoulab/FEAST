@@ -1,0 +1,29 @@
+{
+  "configuration_id": "study00-reference-rank-global-v1",
+  "public_seed": 2026,
+  "paths_relative_to": "this provenance file's directory",
+  "retained": {
+    "simulators": [
+      "SRTsim",
+      "Splatter",
+      "Splatter_Simple",
+      "scCube"
+    ],
+    "metrics": "../../../retained_results/00_simulator_benchmark/article/external_only/simulator_quality_metrics.csv",
+    "metric_rows": 48,
+    "moran": "../../../retained_results/00_simulator_benchmark/article/external_only/moran_gene_panel.csv",
+    "moran_rows": 14400
+  },
+  "fresh": {
+    "simulator": "FEAST_reference_rank",
+    "metrics": "../feast_metrics/simulator_quality_metrics.csv",
+    "metric_rows": 12,
+    "moran": "../feast_metrics/moran_gene_panel.csv.gz",
+    "moran_rows": 3600,
+    "scoring_provenance": "../feast_metrics/provenance.json"
+  },
+  "output_rows": {
+    "simulator_quality_metrics.csv": 60,
+    "moran_gene_panel.csv.gz": 18000
+  }
+}

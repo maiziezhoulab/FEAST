@@ -1,0 +1,9 @@
+panel_id,mode,method,n_pairs,macro_f1
+b,shift_only,Uncorrected,3611,0.6093281305688604
+b,shift_only,GraphST,3611,0.578423252386529
+b,shift_only,STAMP,3611,0.6085385725932241
+b,shift_only,scVI,3611,0.6500896167511357
+c,diagonal_affine,Uncorrected,3611,0.6241141966151372
+c,diagonal_affine,GraphST,3611,0.6168511233482207
+c,diagonal_affine,STAMP,3611,0.6391239592917248
+c,diagonal_affine,scVI,3611,0.6733594807922927

@@ -1,0 +1,81 @@
+condition,condition_role,alpha,x_position,method,representation,analysis_role,metric,metric_label,preferred_direction,seed_mean,seed_sd,seed_min,seed_max,seed_n
+raw,natural_data_anchor,,-0.55,GraphST,pca10_randomized_seed42,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.012528181461837568,0.0006492342299150906,0.0118047132715653,0.0130600637821821,3
+sim_0.00,resampling_control,0.0,0.0,GraphST,pca10_randomized_seed42,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.012179147890805932,0.0006731187696388386,0.0114498163847824,0.0127765055942182,3
+sim_0.50,interpolation,0.5,0.5,GraphST,pca10_randomized_seed42,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.028244875706799667,0.0022013927286847527,0.0257479316639969,0.0299057586655438,3
+sim_1.00,primary_endpoint,1.0,1.0,GraphST,pca10_randomized_seed42,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.08767335257250897,0.0013529925500642464,0.0861909605847275,0.0888417187156966,3
+raw,natural_data_anchor,,-0.55,STAMP,native_10d_topics,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.007048263640634667,0.00027399153652919354,0.0068589946207016,0.0073624529060947,3
+sim_0.00,resampling_control,0.0,0.0,STAMP,native_10d_topics,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0075635176193647,0.0016526937437463742,0.005663148791946,0.008664848817525,3
+sim_0.50,interpolation,0.5,0.5,STAMP,native_10d_topics,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.061853666394727426,0.006059993051357628,0.0553717500337333,0.0673776239180431,3
+sim_1.00,primary_endpoint,1.0,1.0,STAMP,native_10d_topics,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.059180039901168,0.008616449452323866,0.0533782272447216,0.0690807625547726,3
+raw,natural_data_anchor,,-0.55,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0088134240839474,,0.0088134240839474,0.0088134240839474,1
+sim_0.00,resampling_control,0.0,0.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0082623377234388,,0.0082623377234388,0.0082623377234388,1
+sim_0.50,interpolation,0.5,0.5,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0221368567685295,,0.0221368567685295,0.0221368567685295,1
+sim_1.00,primary_endpoint,1.0,1.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0725512405807517,,0.0725512405807517,0.0725512405807517,1
+raw,natural_data_anchor,,-0.55,scVI,native_10d_latent,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0034927465331380998,0.0007282901928350756,0.0026525151969764,0.003943112511609,3
+sim_0.00,resampling_control,0.0,0.0,scVI,native_10d_latent,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.0034818012167292666,0.0004554774589074189,0.0030014655743491,0.0039074898415161,3
+sim_0.50,interpolation,0.5,0.5,scVI,native_10d_latent,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.011164412491470967,0.0003419307387808646,0.0107896711622347,0.0114594554935064,3
+sim_1.00,primary_endpoint,1.0,1.0,scVI,native_10d_latent,primary,conditional_batch_asw_macro,Layer-conditioned batch ASW,↓,0.025121247473140967,0.0018409419152482307,0.0235271990462729,0.0271361897236027,3
+raw,natural_data_anchor,,-0.55,GraphST,pca10_randomized_seed42,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9202272591280694,0.005371268293395965,0.9165645357028758,0.9263932333853516,3
+sim_0.00,resampling_control,0.0,0.0,GraphST,pca10_randomized_seed42,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9211022318645,0.0045690736181882,0.917418848035375,0.9262151538846848,3
+sim_0.50,interpolation,0.5,0.5,GraphST,pca10_randomized_seed42,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.840668169861078,0.010459831912386227,0.8328484490467175,0.8525496711548302,3
+sim_1.00,primary_endpoint,1.0,1.0,GraphST,pca10_randomized_seed42,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.5509780254696193,0.0030163403603081676,0.5484237961590445,0.5543058091964476,3
+raw,natural_data_anchor,,-0.55,STAMP,native_10d_topics,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9348408860927666,0.002446781300971988,0.9322073462605664,0.9370437088847988,3
+sim_0.00,resampling_control,0.0,0.0,STAMP,native_10d_topics,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9332790753211636,0.004279480901918084,0.9294169082397572,0.9378797479437962,3
+sim_0.50,interpolation,0.5,0.5,STAMP,native_10d_topics,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.625874054405264,0.05395242144524629,0.5664834842721351,0.6718614821870116,3
+sim_1.00,primary_endpoint,1.0,1.0,STAMP,native_10d_topics,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.6259171519612187,0.03263807242150726,0.5885603051718208,0.648907566758581,3
+raw,natural_data_anchor,,-0.55,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.944756392656278,,0.944756392656278,0.944756392656278,1
+sim_0.00,resampling_control,0.0,0.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9463985467840542,,0.9463985467840542,0.9463985467840542,1
+sim_0.50,interpolation,0.5,0.5,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.8428678799314919,,0.8428678799314919,0.8428678799314919,1
+sim_1.00,primary_endpoint,1.0,1.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.56771462075072,,0.56771462075072,0.56771462075072,1
+raw,natural_data_anchor,,-0.55,scVI,native_10d_latent,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9590493146999021,0.002677191053540076,0.9570118485903184,0.962081477869294,3
+sim_0.00,resampling_control,0.0,0.0,scVI,native_10d_latent,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.9585384593538023,0.0001232691739346102,0.9584627193133008,0.95868069830593,3
+sim_0.50,interpolation,0.5,0.5,scVI,native_10d_latent,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.8894186856336112,0.004726557151545028,0.8852857842609764,0.8945721554630303,3
+sim_1.00,primary_endpoint,1.0,1.0,scVI,native_10d_latent,primary,conditional_batch_entropy_macro,Layer-conditioned batch entropy,↑,0.7875627556786887,0.019002375420696316,0.7659599709585636,0.8016928175749223,3
+raw,natural_data_anchor,,-0.55,GraphST,pca10_randomized_seed42,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.017809037051277,0.0008548077823793439,0.0169740020707701,0.0186823327560314,3
+sim_0.00,resampling_control,0.0,0.0,GraphST,pca10_randomized_seed42,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.017334257256567936,0.0009138529864656967,0.0164615144118123,0.0182843087603857,3
+sim_0.50,interpolation,0.5,0.5,GraphST,pca10_randomized_seed42,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.037599170274370666,0.002445648958049436,0.0348680733596069,0.0395868369340535,3
+sim_1.00,primary_endpoint,1.0,1.0,GraphST,pca10_randomized_seed42,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.11359816675360486,0.0015878902281778748,0.1119115496339974,0.1150642813792333,3
+raw,natural_data_anchor,,-0.55,STAMP,native_10d_topics,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.012196113041792933,0.000266841477263032,0.0119131642753375,0.0124432253474677,3
+sim_0.00,resampling_control,0.0,0.0,STAMP,native_10d_topics,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.013095339352151432,0.0017743510323505317,0.0110536322918493,0.0142641651632801,3
+sim_0.50,interpolation,0.5,0.5,STAMP,native_10d_topics,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.07756575460695553,0.006888685830154419,0.0704312622884296,0.0841790239086521,3
+sim_1.00,primary_endpoint,1.0,1.0,STAMP,native_10d_topics,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.06911350273765893,0.011583547644744662,0.0623834854252866,0.0824889422671615,3
+raw,natural_data_anchor,,-0.55,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.0135426860184573,,0.0135426860184573,0.0135426860184573,1
+sim_0.00,resampling_control,0.0,0.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.0128184906159012,,0.0128184906159012,0.0128184906159012,1
+sim_0.50,interpolation,0.5,0.5,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.0257882530288082,,0.0257882530288082,0.0257882530288082,1
+sim_1.00,primary_endpoint,1.0,1.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.0851576383913138,,0.0851576383913138,0.0851576383913138,1
+raw,natural_data_anchor,,-0.55,scVI,native_10d_latent,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.006587872866601101,0.0007487302244731736,0.0057591371199617,0.0072155357134227,3
+sim_0.00,resampling_control,0.0,0.0,scVI,native_10d_latent,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.006548183143856833,0.0005529672171521947,0.0060142260784945,0.0071183779896006,3
+sim_0.50,interpolation,0.5,0.5,scVI,native_10d_latent,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.015207529925299534,0.00047159316080651656,0.0146629887293697,0.0154823052729448,3
+sim_1.00,primary_endpoint,1.0,1.0,scVI,native_10d_latent,primary,conditional_mmd2_macro,Layer-conditioned MMD²,↓,0.02963914508303267,0.0019815500031654144,0.0279481037622263,0.0318195158674344,3
+raw,natural_data_anchor,,-0.55,GraphST,pca10_randomized_seed42,primary,layer_asw,Layer separation ASW,↑,0.07521965147498806,0.002579263530841919,0.0736876828615139,0.0781975138269683,3
+sim_0.00,resampling_control,0.0,0.0,GraphST,pca10_randomized_seed42,primary,layer_asw,Layer separation ASW,↑,0.07539810124987456,0.002513347270302471,0.0736734764702132,0.0782818404942242,3
+sim_0.50,interpolation,0.5,0.5,GraphST,pca10_randomized_seed42,primary,layer_asw,Layer separation ASW,↑,0.06443040428756283,0.0015057157160674316,0.0632543043620982,0.0661274048991538,3
+sim_1.00,primary_endpoint,1.0,1.0,GraphST,pca10_randomized_seed42,primary,layer_asw,Layer separation ASW,↑,0.05356132518790533,0.0020364788068022027,0.0522157975189142,0.0559042424283906,3
+raw,natural_data_anchor,,-0.55,STAMP,native_10d_topics,primary,layer_asw,Layer separation ASW,↑,0.1732027927771729,0.001844773012717959,0.1711877825502332,0.1748086187138211,3
+sim_0.00,resampling_control,0.0,0.0,STAMP,native_10d_topics,primary,layer_asw,Layer separation ASW,↑,0.1763775268553485,0.006815093075251657,0.1689408155582552,0.1823245564228673,3
+sim_0.50,interpolation,0.5,0.5,STAMP,native_10d_topics,primary,layer_asw,Layer separation ASW,↑,0.11248521810244279,0.00882996831365649,0.1025405477747983,0.1194058831859727,3
+sim_1.00,primary_endpoint,1.0,1.0,STAMP,native_10d_topics,primary,layer_asw,Layer separation ASW,↑,0.11868378648315747,0.008958927327152479,0.1123530716496097,0.1289346160878256,3
+raw,natural_data_anchor,,-0.55,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_asw,Layer separation ASW,↑,0.0419041986612781,,0.0419041986612781,0.0419041986612781,1
+sim_0.00,resampling_control,0.0,0.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_asw,Layer separation ASW,↑,0.0419750322500545,,0.0419750322500545,0.0419750322500545,1
+sim_0.50,interpolation,0.5,0.5,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_asw,Layer separation ASW,↑,0.0292643771388887,,0.0292643771388887,0.0292643771388887,1
+sim_1.00,primary_endpoint,1.0,1.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_asw,Layer separation ASW,↑,0.0343104404384793,,0.0343104404384793,0.0343104404384793,1
+raw,natural_data_anchor,,-0.55,scVI,native_10d_latent,primary,layer_asw,Layer separation ASW,↑,0.04416259025335376,0.003998064834399985,0.0395660792078976,0.0468331186287254,3
+sim_0.00,resampling_control,0.0,0.0,scVI,native_10d_latent,primary,layer_asw,Layer separation ASW,↑,0.04407754884721037,0.0031268599759390987,0.0406870391887058,0.0468477857697183,3
+sim_0.50,interpolation,0.5,0.5,scVI,native_10d_latent,primary,layer_asw,Layer separation ASW,↑,0.034184328741867435,0.0025523590213775327,0.0325115223651019,0.0371221185423225,3
+sim_1.00,primary_endpoint,1.0,1.0,scVI,native_10d_latent,primary,layer_asw,Layer separation ASW,↑,0.0309754378502,0.004325784192178271,0.0262339675842059,0.0347067808123748,3
+raw,natural_data_anchor,,-0.55,GraphST,pca10_randomized_seed42,primary,layer_purity_k,Layer purity (k=30),↑,0.6906295661012641,0.005894347376574207,0.6843577282256528,0.6960548885077187,3
+sim_0.00,resampling_control,0.0,0.0,GraphST,pca10_randomized_seed42,primary,layer_purity_k,Layer purity (k=30),↑,0.6907613874595007,0.004625834897071471,0.6859157613874595,0.6951305507909281,3
+sim_0.50,interpolation,0.5,0.5,GraphST,pca10_randomized_seed42,primary,layer_purity_k,Layer purity (k=30),↑,0.6739358998792961,0.00589622657551954,0.6675957690108634,0.6792548122736802,3
+sim_1.00,primary_endpoint,1.0,1.0,GraphST,pca10_randomized_seed42,primary,layer_purity_k,Layer purity (k=30),↑,0.6681008195159138,0.002262606123638123,0.6655183914617877,0.6697350867162188,3
+raw,natural_data_anchor,,-0.55,STAMP,native_10d_topics,primary,layer_purity_k,Layer purity (k=30),↑,0.7119385680706435,0.004128723082077574,0.7085525061940157,0.716538021726701,3
+sim_0.00,resampling_control,0.0,0.0,STAMP,native_10d_topics,primary,layer_purity_k,Layer purity (k=30),↑,0.7126961438282193,0.0051127678709656345,0.7070230607966457,0.7169477796836288,3
+sim_0.50,interpolation,0.5,0.5,STAMP,native_10d_topics,primary,layer_purity_k,Layer purity (k=30),↑,0.655431675242996,0.0037918412449345126,0.6515437392795883,0.6591194968553459,3
+sim_1.00,primary_endpoint,1.0,1.0,STAMP,native_10d_topics,primary,layer_purity_k,Layer purity (k=30),↑,0.6426577091671432,0.010263667690726437,0.6326329331046312,0.6531446540880503,3
+raw,natural_data_anchor,,-0.55,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_purity_k,Layer purity (k=30),↑,0.5731322660567943,,0.5731322660567943,0.5731322660567943,1
+sim_0.00,resampling_control,0.0,0.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_purity_k,Layer purity (k=30),↑,0.5735991995425958,,0.5735991995425958,0.5735991995425958,1
+sim_0.50,interpolation,0.5,0.5,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_purity_k,Layer purity (k=30),↑,0.5548885077186964,,0.5548885077186964,0.5548885077186964,1
+sim_1.00,primary_endpoint,1.0,1.0,Uncorrected,fixed_panel_log1p_pca10_seed42,uncorrected_baseline,layer_purity_k,Layer purity (k=30),↑,0.5549647417571946,,0.5549647417571946,0.5549647417571946,1
+raw,natural_data_anchor,,-0.55,scVI,native_10d_latent,primary,layer_purity_k,Layer purity (k=30),↑,0.5781033606505305,0.013895031148615102,0.5633790737564323,0.5909853249475892,3
+sim_0.00,resampling_control,0.0,0.0,scVI,native_10d_latent,primary,layer_purity_k,Layer purity (k=30),↑,0.580372911504987,0.008653745699971164,0.5718029350104822,0.5891080617495712,3
+sim_0.50,interpolation,0.5,0.5,scVI,native_10d_latent,primary,layer_purity_k,Layer purity (k=30),↑,0.554480337970904,0.011413147884961266,0.5463836477987422,0.5675338288545836,3
+sim_1.00,primary_endpoint,1.0,1.0,scVI,native_10d_latent,primary,layer_purity_k,Layer purity (k=30),↑,0.5434629311987802,0.013180098835882626,0.5301839146178768,0.5565418334286258,3

@@ -1,0 +1,59 @@
+configuration_id: study01-expanded-mean-variance-extremes-v1
+extends_configuration_id: study01-reference-rank-fixed-panel-v1
+public_seed: 2026
+slices:
+- 151508
+- 151670
+- 151676
+annotation_key: ground_truth
+base_artifacts:
+  input_files: input_files.csv
+  fixed_panel_dir: ../../results/01_clustering/fixed_panels
+  simulation_manifest: ../../results/01_clustering/run/simulation_manifest.csv
+  benchmark_metrics: ../../results/01_clustering/metrics/fixed_panel_benchmark_metrics.csv
+feast:
+  version: 1.1.3
+  parameter_mode: hungarian
+  spatial_mode: reference_rank
+  assignment_method: hybrid
+  assignment_solver: scipy
+  assignment_blocks: false
+  use_distributional_alteration: true
+  ppf_method: interp
+  beta_n_jobs: 4
+  beta_early_stopping_patience: 2
+  convert_n_jobs: 4
+conditions:
+- simulation_id: mean_0_20
+  alteration_type: mean
+  value: 0.2
+- simulation_id: mean_5
+  alteration_type: mean
+  value: 5.0
+- simulation_id: variance_0_20
+  alteration_type: variance
+  value: 0.2
+- simulation_id: variance_5
+  alteration_type: variance
+  value: 5.0
+mean_variance_coupling: fano
+variance_heterogeneity_scale: 1.0
+fixed_panel:
+  target_sum: 10000
+methods:
+  graphst:
+    epochs: 600
+    radius: 50
+    device: cuda
+  stagate:
+    rad_cutoff: 150
+    n_epochs: 500
+  leiden:
+    resolutions:
+    - 0.2
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    n_pcs: 50
+    n_neighbors: 15

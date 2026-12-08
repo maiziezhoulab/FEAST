@@ -1,0 +1,79 @@
+{
+  "normalization_target_sum": 100.0,
+  "distance_threshold_mm": 0.035,
+  "co_exp_ratio": 0.01,
+  "heteromeric": true,
+  "heteromeric_rule": "min",
+  "heteromeric_delimiter": "_",
+  "species": "Mouse",
+  "database_name": "User_db",
+  "pathway_sum": true,
+  "cluster_permutations": 100,
+  "seed": 0,
+  "solver": {
+    "cot_eps_p": 0.1,
+    "cot_eps_mu": null,
+    "cot_eps_nu": null,
+    "cot_rho": 10.0,
+    "cot_lam": 10.0,
+    "cot_nitermax": 10000,
+    "cot_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "cost_type": "euc",
+    "smooth": false
+  },
+  "lr_database": "../../../Zenodo/inputs/07_3d_transfer/ccc/shared_85_LR.csv",
+  "pathways": "../../../Zenodo/inputs/07_3d_transfer/ccc/pathways.rda",
+  "output_root": "../../../Zenodo/results/07_3d_transfer/ccc",
+  "datasets": {
+    "E15.5_3D": {
+      "input": "../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E15.5_FEAST_3D.h5ad",
+      "spatial_key": "spatial_3d",
+      "coordinate_scale_to_mm": 1.0,
+      "dimensions": 3,
+      "region_key": "region",
+      "exclude_region": null,
+      "source_stage": "E14",
+      "target_stage": "E15.5"
+    },
+    "GSM8323035_E14M_1_2D": {
+      "input": "../../../Zenodo/inputs/07_3d_transfer/GSE269617/h5ad_region_annotated/GSM8323035_E14M_1.h5ad",
+      "spatial_key": "spatial",
+      "coordinate_scale_to_mm": 0.001,
+      "dimensions": 2,
+      "region_key": "region",
+      "exclude_region": "Other",
+      "source_stage": "E14",
+      "target_stage": null
+    },
+    "E18.5_3D": {
+      "input": "../../../Zenodo/results/07_3d_transfer/reconstruction/unified/E18.5_FEAST_3D.h5ad",
+      "spatial_key": "spatial_3d",
+      "coordinate_scale_to_mm": 1.0,
+      "dimensions": 3,
+      "region_key": "region",
+      "exclude_region": null,
+      "source_stage": "E18",
+      "target_stage": "E18.5"
+    },
+    "GSM8323030_E18M_1_2D": {
+      "input": "../../../Zenodo/inputs/07_3d_transfer/GSE269617/h5ad_region_annotated/GSM8323030_E18M_1.h5ad",
+      "spatial_key": "spatial",
+      "coordinate_scale_to_mm": 0.001,
+      "dimensions": 2,
+      "region_key": "region",
+      "exclude_region": "Other",
+      "source_stage": "E18",
+      "target_stage": null
+    }
+  },
+  "expected_source_generation": {
+    "configuration_id": "study07-two-reference-float32-male-v1",
+    "version": "1.1.3",
+    "git_commit": "47425bcdff9e6fc55af76dac4d8fcbfc7cfacefa"
+  }
+}

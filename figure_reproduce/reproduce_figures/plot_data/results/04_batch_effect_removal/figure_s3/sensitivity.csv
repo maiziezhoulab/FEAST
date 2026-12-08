@@ -1,0 +1,46 @@
+panel_id,mode,alpha,support_variant,excluded_pair_count,excluded_pair_ids,n_pairs,metric,pca20,pca10,difference
+a,shift_only,0.25,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.9259636399406732,0.9024376452069576,-0.02352599473371564
+a,shift_only,0.25,all_spots_primary,0,[],3611,domain_purity_k30,0.687321148343026,0.7376626973137634,0.05034154897073739
+a,shift_only,0.25,all_spots_primary,0,[],3611,paired_retrieval_top1,0.77928551647743,0.5779562448075325,-0.20132927166989756
+a,shift_only,0.5,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.7996395319507225,0.7545885815535793,-0.04505095039714313
+a,shift_only,0.5,all_spots_primary,0,[],3611,domain_purity_k30,0.6872103757038678,0.7332548693805965,0.04604449367672869
+a,shift_only,0.5,all_spots_primary,0,[],3611,paired_retrieval_top1,0.5912489615065079,0.3237330379396289,-0.267515923566879
+a,shift_only,0.75,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.6754791552444576,0.6047719876426999,-0.07070716760175766
+a,shift_only,0.75,all_spots_primary,0,[],3611,domain_purity_k30,0.6808363334256439,0.7253300101541587,0.044493676728514786
+a,shift_only,0.75,all_spots_primary,0,[],3611,paired_retrieval_top1,0.4004430905566325,0.1370811409581833,-0.2633619495984492
+a,shift_only,1.0,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.5491279008008879,0.4204967132103639,-0.128631187590524
+a,shift_only,1.0,all_spots_primary,0,[],3611,domain_purity_k30,0.6765300470783717,0.716214345056771,0.03968429797839923
+a,shift_only,1.0,all_spots_primary,0,[],3611,paired_retrieval_top1,0.2713929659374134,0.0490168928274716,-0.2223760731099418
+a,shift_only,1.25,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.4339914802211305,0.2547951768981149,-0.17919630332301562
+a,shift_only,1.25,all_spots_primary,0,[],3611,domain_purity_k30,0.6688359641835134,0.7017677466998985,0.032931782516385066
+a,shift_only,1.25,all_spots_primary,0,[],3611,paired_retrieval_top1,0.1664358903350872,0.0232622542232068,-0.14317363611188041
+a,shift_only,1.5,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.3552517702863685,0.1696688465058863,-0.18558292378048222
+a,shift_only,1.5,all_spots_primary,0,[],3611,domain_purity_k30,0.6739268900581556,0.701638511954214,0.027711621896058358
+a,shift_only,1.5,all_spots_primary,0,[],3611,paired_retrieval_top1,0.0963721960675713,0.0105234007200221,-0.0858487953475492
+a,shift_only,1.5,paired_zero_panel_spots_excluded_sensitivity,2,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1""]",3609,batch_mixing_entropy_k30,0.3544488114785489,0.1688473619180533,-0.1856014495604956
+a,shift_only,1.5,paired_zero_panel_spots_excluded_sensitivity,2,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1""]",3609,domain_purity_k30,0.6738985868661679,0.7015655306178996,0.027666943751731732
+a,shift_only,1.5,paired_zero_panel_spots_excluded_sensitivity,2,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1""]",3609,paired_retrieval_top1,0.0969797727902466,0.0105292324743696,-0.086450540315877
+a,diagonal_affine,0.25,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.9435571835527324,0.9243052144435052,-0.01925196910922722
+a,diagonal_affine,0.25,all_spots_primary,0,[],3611,domain_purity_k30,0.6909997230684021,0.7394258284870303,0.04842610541862824
+a,diagonal_affine,0.25,all_spots_primary,0,[],3611,paired_retrieval_top1,0.8205483245638328,0.6297424536139573,-0.19080587094987544
+a,diagonal_affine,0.5,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.8344985981462383,0.8002044218360947,-0.03429417631014353
+a,diagonal_affine,0.5,all_spots_primary,0,[],3611,domain_purity_k30,0.6866934367211298,0.7350226160804949,0.04832917935936509
+a,diagonal_affine,0.5,all_spots_primary,0,[],3611,paired_retrieval_top1,0.6316809747992246,0.361949598449183,-0.2697313763500416
+a,diagonal_affine,0.75,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.7127673534082037,0.6421124443653726,-0.07065490904283112
+a,diagonal_affine,0.75,all_spots_primary,0,[],3611,domain_purity_k30,0.6803886273423797,0.7227683928736268,0.042379765531247116
+a,diagonal_affine,0.75,all_spots_primary,0,[],3611,paired_retrieval_top1,0.478814732761008,0.1525893104403212,-0.3262254223206868
+a,diagonal_affine,1.0,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.5880923058505652,0.4510342432623828,-0.13705806258818237
+a,diagonal_affine,1.0,all_spots_primary,0,[],3611,domain_purity_k30,0.6810348010708022,0.7163251176959291,0.03529031662512694
+a,diagonal_affine,1.0,all_spots_primary,0,[],3611,paired_retrieval_top1,0.34201052340072,0.0672943782885627,-0.2747161451121573
+a,diagonal_affine,1.25,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.4712886429324791,0.311119540540792,-0.16016910239168708
+a,diagonal_affine,1.25,all_spots_primary,0,[],3611,domain_purity_k30,0.6752700083079478,0.7040432013292717,0.028773193021323862
+a,diagonal_affine,1.25,all_spots_primary,0,[],3611,paired_retrieval_top1,0.2362226530047078,0.0290778177790085,-0.2071448352256993
+a,diagonal_affine,1.25,paired_zero_panel_spots_excluded_sensitivity,1,"[""AGAAGAGCGCCGTTCC-1""]",3610,batch_mixing_entropy_k30,0.4713115983935614,0.3111000065331201,-0.16021159186044132
+a,diagonal_affine,1.25,paired_zero_panel_spots_excluded_sensitivity,1,"[""AGAAGAGCGCCGTTCC-1""]",3610,domain_purity_k30,0.6749676823638042,0.7038180978762696,0.028850415512465366
+a,diagonal_affine,1.25,paired_zero_panel_spots_excluded_sensitivity,1,"[""AGAAGAGCGCCGTTCC-1""]",3610,paired_retrieval_top1,0.2354570637119113,0.0293628808864265,-0.2060941828254848
+a,diagonal_affine,1.5,all_spots_primary,0,[],3611,batch_mixing_entropy_k30,0.3952138540699485,0.2156390230899908,-0.17957483097995772
+a,diagonal_affine,1.5,all_spots_primary,0,[],3611,domain_purity_k30,0.6730407089448908,0.7035539555063234,0.030513246561432616
+a,diagonal_affine,1.5,all_spots_primary,0,[],3611,paired_retrieval_top1,0.1492661312655774,0.0216006646358349,-0.12766546662974249
+a,diagonal_affine,1.5,paired_zero_panel_spots_excluded_sensitivity,3,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1"", ""GGTCCTTCATACGACT-1""]",3608,batch_mixing_entropy_k30,0.3937376719063376,0.2145738778168903,-0.17916379408944733
+a,diagonal_affine,1.5,paired_zero_panel_spots_excluded_sensitivity,3,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1"", ""GGTCCTTCATACGACT-1""]",3608,domain_purity_k30,0.6727642276422765,0.7040558019216556,0.03129157427937912
+a,diagonal_affine,1.5,paired_zero_panel_spots_excluded_sensitivity,3,"[""AGAAGAGCGCCGTTCC-1"", ""GAGGAGATCCTCATGC-1"", ""GGTCCTTCATACGACT-1""]",3608,paired_retrieval_top1,0.1510532150776053,0.022450110864745,-0.1286031042128603
