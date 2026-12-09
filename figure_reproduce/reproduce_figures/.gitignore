@@ -1,2 +1,6 @@
-/Outputs/
+/Outputs/**
+!/Outputs/Figure_*/
+!/Outputs/Figure_*/*.pdf
+!/Outputs/Figure_*/*.png
+!/Outputs/Figure_*/*.svg
 !/plot_data/results/

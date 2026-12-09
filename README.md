@@ -10,14 +10,14 @@
 
 ## Installation
 
-FEAST-py 1.1.2 requires Python 3.11. In a Python 3.11 environment, install the published package and check which copy Python imports.
+The manuscript studies use FEAST-py 1.1.3 and Python 3.11. Install the release from PyPI in a Python 3.11 environment.
 
 ```bash
-python -m pip install "FEAST-py==1.1.2"
+python -m pip install "FEAST-py==1.1.3"
 python -c "from importlib.metadata import version; import FEAST; print(version('FEAST-py'), FEAST.__file__)"
 ```
 
-For an editable Conda installation, follow the [source installation guide](https://maiziezhoulab.github.io/FEAST/installation.html).
+To install from a checkout, run `python -m pip install .` in the repository root. For an editable Conda installation, follow the [source installation guide](https://maiziezhoulab.github.io/FEAST/installation.html).
 
 ## Generate a slice
 
@@ -33,8 +33,8 @@ simulated_adata = simulate(adata, seed=2026)
 
 ## Tutorials
 
-The six notebooks cover single-slice simulation and GraphST clustering, alignment, deconvolution, scVI batch correction, 2D conditional transfer and 3D atlas transfer. The [tutorial guide](tutorial/README.md) lists the input files and environment for each example.
+The six notebooks cover single-slice simulation and GraphST clustering, alignment, deconvolution, scVI batch correction, 2D conditional transfer and 3D atlas transfer. The guide lists the input files and environment for each example. [Tutorial guide](https://github.com/maiziezhoulab/FEAST/blob/main/tutorial/README.md)
 
 ## Article Reproduction
 
-To recreate the manuscript PDFs from a checkout, follow the [figure reproduction guide](figure_reproduce/reproduce_figures/README.md). The repository includes the plotting inputs for Figures 2–7 and S1–S5, plus the Figure 1 schematic. The [study analysis scripts](figure_reproduce/reproduce_code/) use the external study archive for simulations and method fitting.
+Browse the rendered Figures 1–7 and S1–S5, download individual panels, or rerun the plots using the bundled inputs. The paired Zenodo archive contains the study inputs, method outputs and comparator data. [Figures and reproduction guide](https://github.com/maiziezhoulab/FEAST/tree/main/figure_reproduce)

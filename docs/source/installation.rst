@@ -4,12 +4,21 @@ Installation
 Published package
 -----------------
 
-Use a Python 3.11 environment for FEAST-py 1.1.2. The distribution is named
-``FEAST-py`` on PyPI and the import name is ``FEAST``.
+Install the manuscript release from PyPI in a Python 3.11 environment.
 
 .. code-block:: bash
 
-    python -m pip install "FEAST-py==1.1.2"
+    python -m pip install "FEAST-py==1.1.3"
+
+Manuscript checkout
+-------------------
+
+The manuscript uses FEAST-py 1.1.3. From the root of the manuscript checkout,
+install the package in a Python 3.11 environment. The import name is ``FEAST``.
+
+.. code-block:: bash
+
+    python -m pip install .
     python -c "from importlib.metadata import version; import FEAST; print(version('FEAST-py'), FEAST.__file__)"
 
 Editable Conda installation
