@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FEAST.de_novo.builder &mdash; FEAST 1.1.0 documentation</title>
+  <title>FEAST.de_novo.builder &mdash; FEAST 1.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=c546c3da" />
@@ -13,7 +13,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../../../_static/documentation_options.js?v=cb7bf70b"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -45,6 +45,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#published-package">Published package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#manuscript-checkout">Manuscript checkout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#editable-conda-installation">Editable Conda installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../installation.html#documentation">Documentation</a></li>
 </ul>
@@ -230,7 +231,7 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;parameter cloud contains missing values.&quot;</span><span class="p">)</span>
     <span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;variance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;variance&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;zero_prop&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;zero_prop&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">)</span>
+    <span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;zero_prop&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">aligned</span><span class="p">[</span><span class="s2">&quot;zero_prop&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">aligned</span>
 
 
@@ -296,6 +297,7 @@
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">stats</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
         <span class="n">mean</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]),</span> <span class="mf">1e-8</span><span class="p">)</span>
         <span class="n">variance</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;variance&quot;</span><span class="p">]),</span> <span class="mf">1e-8</span><span class="p">)</span>
+        <span class="c1"># Bound the starting mixture weight independently of the final zero target.</span>
         <span class="n">pi0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;zero_prop&quot;</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">))</span>
         <span class="n">active_mean</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">mean</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">pi0</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">),</span> <span class="mf">1e-8</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">variance</span> <span class="o">&gt;</span> <span class="n">active_mean</span> <span class="o">+</span> <span class="mf">1e-8</span><span class="p">:</span>
@@ -690,16 +692,19 @@
     <span class="n">labels</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">label_key</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_spots</span><span class="p">,</span> <span class="n">n_genes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
     <span class="n">label_cloud_summary</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">count_diagnostics</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">labels</span><span class="p">)):</span>
         <span class="n">mask</span> <span class="o">=</span> <span class="n">labels</span> <span class="o">==</span> <span class="n">label</span>
         <span class="n">label_cloud</span> <span class="o">=</span> <span class="n">_resolve_parameter_cloud_for_label</span><span class="p">(</span><span class="n">parameter_cloud</span><span class="p">,</span> <span class="n">gene_names</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
         <span class="n">model_params</span> <span class="o">=</span> <span class="n">_stats_frame_to_model_params</span><span class="p">(</span><span class="n">label_cloud</span><span class="p">)</span>
+        <span class="n">count_diagnostics</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">decoded</span> <span class="o">=</span> <span class="n">decode_counts_by_spatial_intensity</span><span class="p">(</span>
             <span class="n">quantiles_arr</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="p">:],</span>
             <span class="n">model_params</span><span class="p">,</span>
             <span class="n">boundary_multiplier</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">gen_cfg</span><span class="o">.</span><span class="n">boundary_multiplier</span><span class="p">),</span>
             <span class="n">random_seed</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">random_seed</span><span class="p">),</span>
             <span class="n">show_progress</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">gen_cfg</span><span class="o">.</span><span class="n">verbose</span><span class="p">),</span>
+            <span class="n">diagnostics</span><span class="o">=</span><span class="n">count_diagnostics</span><span class="p">[</span><span class="n">label</span><span class="p">],</span>
         <span class="p">)</span>
         <span class="n">counts</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">decoded</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
         <span class="n">label_cloud_summary</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
@@ -737,6 +742,7 @@
     <span class="n">result</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">&quot;de_novo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">encode_feast_h5ad_metadata</span><span class="p">({</span>
         <span class="s2">&quot;conditional_generation&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
         <span class="s2">&quot;designed_generation&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">&quot;count_diagnostics&quot;</span><span class="p">:</span> <span class="n">count_diagnostics</span><span class="p">,</span>
         <span class="s2">&quot;label_key&quot;</span><span class="p">:</span> <span class="n">label_key</span><span class="p">,</span>
         <span class="s2">&quot;decode_method&quot;</span><span class="p">:</span> <span class="s2">&quot;rank&quot;</span><span class="p">,</span>
         <span class="s2">&quot;quantile_calibration&quot;</span><span class="p">:</span> <span class="s2">&quot;reference_rank&quot;</span><span class="p">,</span>

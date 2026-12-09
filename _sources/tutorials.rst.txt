@@ -3,7 +3,7 @@ Tutorials
 
 Start with single-slice simulation or choose the notebook for your task.
 Each walkthrough includes the code and its results. To run one yourself,
-use a Python 3.11 kernel and the full FEAST checkout. Alignment, deconvolution
+use a Python 3.11 kernel and the full FEAST-py |release| checkout. Alignment, deconvolution
 and 2D transfer run on CPU. GraphST, scVI and atlas generation use CUDA.
 The :download:`setup guide <../../tutorial/README.md>` lists the input paths,
 kernel setup and worker environments for these notebooks.

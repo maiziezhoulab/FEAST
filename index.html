@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FEAST | Spatial Transcriptomics Simulator &mdash; FEAST 1.1.0 documentation</title>
+  <title>FEAST | Spatial Transcriptomics Simulator &mdash; FEAST 1.1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=c546c3da" />
@@ -14,7 +14,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=fc837d61"></script>
+      <script src="_static/documentation_options.js?v=cb7bf70b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -47,6 +47,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#published-package">Published package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#manuscript-checkout">Manuscript checkout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#editable-conda-installation">Editable Conda installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#documentation">Documentation</a></li>
 </ul>
@@ -176,6 +177,8 @@
 <p><strong>FEAST</strong> (Feature-space-based modeling of Spatial Transcriptomics) generates
 high-fidelity synthetic spatial transcriptomics data by modeling gene expression
 through a parameter cloud capturing mean, variance, and sparsity.</p>
+<p>This guide covers FEAST-py 1.1.3 on Python 3.11. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>
+for the PyPI command and <a class="reference internal" href="tutorials.html"><span class="doc">Tutorials</span></a> for six worked examples.</p>
 <p>Key capabilities:</p>
 <ul class="simple">
 <li><p><strong>Single-slice simulation</strong> — reproduce realistic ST data from a reference</p></li>
@@ -189,6 +192,7 @@ through a parameter cloud capturing mean, variance, and sparsity.</p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#published-package">Published package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#manuscript-checkout">Manuscript checkout</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#editable-conda-installation">Editable Conda installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#documentation">Documentation</a></li>
 </ul>
@@ -220,9 +224,11 @@ through a parameter cloud capturing mean, variance, and sparsity.</p>
 <h2>Repository scope<a class="headerlink" href="#repository-scope" title="Link to this heading"></a></h2>
 <p>The FEAST repository contains the installable Python tool, documentation,
 tutorial notebooks, and article reproduction scripts under <code class="docutils literal notranslate"><span class="pre">figure_reproduce/</span></code>.</p>
-<p>The reproduction scripts use study configuration files, prepared data and
-intermediate results from the external reproduction workspace. See
-<a class="reference internal" href="tutorials.html"><span class="doc">Tutorials</span></a> for the inputs used by the six package notebooks.</p>
+<p>Download Figures 1–7 and S1–S5 from the
+<a class="reference external" href="https://github.com/maiziezhoulab/FEAST/tree/main/figure_reproduce">manuscript figure index</a>.
+To render the PDFs with the bundled inputs, run
+<code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">figure_reproduce/reproduce_figures/render_pdfs.sh</span></code> from the repository root.
+Repeating the underlying analyses also requires the study archive.</p>
 </section>
 </section>
 
