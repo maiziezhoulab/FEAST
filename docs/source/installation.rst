@@ -26,7 +26,7 @@ Editable Conda installation
 
 .. code-block:: bash
 
-    git clone https://github.com/maiziezhoulab/FEAST
+    git clone --branch pypi-1.1.3 https://github.com/maiziezhoulab/FEAST
     cd FEAST
     conda env create -f environment.yml
     conda activate feast-py311-conda

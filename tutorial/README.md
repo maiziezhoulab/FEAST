@@ -15,7 +15,7 @@ All six notebooks were executed from top to bottom with FEAST-py 1.1.3 and Pytho
 
 ## Setup
 
-Use Python 3.11 and the full FEAST checkout. The notebooks import shared helpers from `tutorial/`, and notebook 07 also imports the atlas coordinate helpers from `figure_reproduce/`. From the repository root, install this checkout and the notebook dependencies in the environment you will use for the Jupyter kernel.
+Use Python 3.11 and the full 1.1.3 release checkout. The notebooks import shared helpers from `tutorial/`, and notebook 07 also imports the atlas coordinate helpers from `figure_reproduce/`. From the repository root, install this checkout and the notebook dependencies in the environment you will use for the Jupyter kernel. [FEAST-py 1.1.3 checkout](https://github.com/maiziezhoulab/FEAST/tree/pypi-1.1.3)
 
 ```bash
 python -m pip install -e . jupyterlab ipykernel scikit-misc pyyaml

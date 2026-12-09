@@ -16,6 +16,8 @@ Download a complete figure from the table. The figure folders also contain the i
 
 ## Reproduce the figures
 
+The primary manuscript runs used FEAST-py 1.1.3. Panels S4d–e use the archived FEAST 1.0.6 empirical sweep. [Study 05 methods](reproduce_code/05_2d_conditional_transfer/README.md)
+
 | Task | Entry point |
 | --- | --- |
 | Render Figures 1–7 and S1–S5 from the bundled data | [Plotting commands](reproduce_figures/README.md) |

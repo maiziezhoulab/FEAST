@@ -5,6 +5,9 @@ FEAST | Spatial Transcriptomics Simulator
 high-fidelity synthetic spatial transcriptomics data by modeling gene expression
 through a parameter cloud capturing mean, variance, and sparsity.
 
+This guide covers FEAST-py |release| on Python 3.11. See :doc:`installation`
+for the PyPI command and :doc:`tutorials` for six worked examples.
+
 Key capabilities:
 
 - **Single-slice simulation** — reproduce realistic ST data from a reference
@@ -27,7 +30,8 @@ Repository scope
 The FEAST repository contains the installable Python tool, documentation,
 tutorial notebooks, and article reproduction scripts under ``figure_reproduce/``.
 
-Run ``bash figure_reproduce/reproduce_figures/render_pdfs.sh`` from the checkout
-to render the manuscript PDFs with the included plotting inputs. Repeating the
-underlying analyses uses the full study archive. See
-:doc:`tutorials` for the inputs used by the six package notebooks.
+Download Figures 1–7 and S1–S5 from the
+`manuscript figure index <https://github.com/maiziezhoulab/FEAST/tree/main/figure_reproduce>`_.
+To render the PDFs with the bundled inputs, run
+``bash figure_reproduce/reproduce_figures/render_pdfs.sh`` from the repository root.
+Repeating the underlying analyses also requires the study archive.

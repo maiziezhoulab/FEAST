@@ -1,5 +1,7 @@
 # Study 05. Two-dimensional reference-guided generation
 
+To reproduce the primary 1.1.3 run, use `bash reproduce_code/rerun/study05.sh primary modeled` from `figure_reproduce/`. For the complete Figure 5 plate, generate the Study 06 panels first. [Study commands and archive setup](../rerun/README.md)
+
 Figure 5a–b and S4a–c use the 13 primary tasks from [config_modeled.yaml](config_modeled.yaml) with FEAST 1.1.3 and modeled zero targets. Each task fits a single reference parameter cloud and transports the spatial field on supplied target coordinates and annotations. Figure S4d–e uses the archived five-setting empirical sweep from FEAST 1.0.6.
 
 Use Python 3.11 with the FEAST dependencies. From the FEAST root, set `ZENODO` to the directory of the extracted full study archive. The input manifest paths are relative to the manifest directory. Use a new result root for an independent repeat and one worker on a high-memory CPU allocation.
