@@ -2,12 +2,13 @@
 from __future__ import annotations
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 import anndata as ad
 import numpy as np
 import pandas as pd
 from scipy.stats import ks_2samp
-from workflow import Job, STUDY_DIR, dataset_config, declared_jobs, direction_id, expected_decoder, expected_job_path, generation_method, input_artifact_id, inspect_inputs, job_id, prepare_job, require_declared_job, validate_generated, validate_generation_model, validate_transport_evidence
+from workflow import Job, STUDY_DIR, dataset_config, declared_jobs, direction_id, expected_decoder, expected_job_path, generation_method, input_artifact_id, inspect_inputs, map_jobs, job_id, prepare_job, require_declared_job, validate_generated, validate_generation_model, validate_transport_evidence
 DLPFC_DONOR_BY_SLICE = {'151670': 'Br5595', '151675': 'Br8100', '151676': 'Br8100'}
 STRATIFICATION_CONTRACT = {'dlpfc_donor_by_slice': DLPFC_DONOR_BY_SLICE, 'mask_half': 'within_slice', 'merfish_cross_slice': 'donor_not_declared'}
 
@@ -117,6 +118,12 @@ def validate_job(directory: Path, job: Job, config: dict, paths: dict[tuple[str,
         if not all(provenance.get('runtime', {}).get(key) for key in ('version', 'import_path', 'source_revision')):
             raise RuntimeError(f'missing FEAST source identification: {directory}')
     return {'configuration_id': expected_id, 'mode': job.mode, 'dataset': job.dataset, 'direction': direction_id(job), 'source': job.source, 'target': job.target, 'assignment_randomness': job.assignment_randomness, 'primary_setting': bool(np.isclose(job.assignment_randomness, float(config['primary_assignment_randomness']))), 'target_candidate_spots': support['target_candidate_spots'], 'target_retained_spots': support['target_retained_spots'], 'target_retained_fraction': support['target_retained_fraction'], 'reference_zero_gene_count': support['reference_zero_gene_count'], 'positive_transport_records': len(records), 'valid': True}
+def validate_jobs(jobs, generation_dir, config, paths, panels, workers):
+    directories = (expected_job_path(generation_dir, job) for job in jobs)
+    check = partial(validate_job, config=config, paths=paths, panels=panels)
+    return list(map_jobs(check, directories, jobs, workers=workers))
+
+
 SUMMARY_COLUMNS = {'job_id', 'mode', 'dataset', 'direction', 'source', 'target', 'assignment_randomness', 'primary_setting', 'donor_stratum', 'n_target_spots', 'target_retained_fraction', 'n_genes', 'n_reference_observed_genes', 'mean_corr', 'var_corr', 'moran_corr', 'zero_ks', 'median_gene_pearson', 'median_gene_spearman', 'observed_mean_corr', 'observed_var_corr', 'observed_moran_corr', 'observed_zero_ks', 'observed_median_gene_pearson', 'observed_median_gene_spearman', 'decode_method', 'seed'}
 GENE_COLUMNS = {'job_id', 'mode', 'dataset', 'direction', 'source', 'target', 'assignment_randomness', 'primary_setting', 'donor_stratum', 'reference_observed', 'gene', 'pearson', 'spearman', 'generated_mean', 'target_mean', 'generated_variance', 'target_variance', 'generated_zero_prop', 'target_zero_prop', 'generated_moran_i', 'target_moran_i'}
 
@@ -174,6 +181,7 @@ def validate_score_root(score_dir: Path, generation_dir: Path, config: dict, pat
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--all', action='store_true')
+    parser.add_argument('--workers', type=int, default=1, help='Number of independent candidates validated concurrently')
     parser.add_argument('--mode', choices=('cross_slice', 'mask_half'))
     parser.add_argument('--dataset', choices=('dlpfc', 'merfish'))
     parser.add_argument('--source')
@@ -194,7 +202,7 @@ def main() -> int:
         actual_h5ads = set(args.output_dir.rglob('generated.h5ad')) if args.output_dir.exists() else set()
         if actual_h5ads != expected_h5ads:
             raise RuntimeError('outputs/final does not contain the exact declared H5ADs')
-    rows = [validate_job(expected_job_path(args.output_dir, job), job, config, paths, panels) for job in jobs]
+    rows = validate_jobs(jobs, args.output_dir, config, paths, panels, args.workers)
     score_result = None
     if args.scores_dir is not None:
         if not args.all:

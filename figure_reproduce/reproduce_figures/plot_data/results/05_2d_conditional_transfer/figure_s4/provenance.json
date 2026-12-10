@@ -8,10 +8,9 @@
   "primary_gene_rows": 161007,
   "pearson_defined": 159612,
   "pearson_undefined": 1395,
-  "empirical_sensitivity_source": "retained_results/05_2d_conditional_transfer/figure_s4/ar_data.csv",
-  "empirical_feast_version": "1.0.6",
+  "empirical_sensitivity_source": "results/05_2d_conditional_transfer/empirical_sweep/scores/summary.csv",
+  "empirical_feast_version": "1.1.3",
   "fixed_seed_sensitivity_rows": 40,
-  "primary_support_matches_empirical": true,
   "task_support": [
     {
       "direction": "151675_to_151676",
@@ -91,5 +90,12 @@
       "target_candidate_spots": 4846,
       "n_finite_pearson": 1122
     }
-  ]
+  ],
+  "empirical_source_revision": "47425bcdff9e6fc55af76dac4d8fcbfc7cfacefa",
+  "empirical_configuration_id": "study05-s4-empirical-1.1.3",
+  "empirical_decoder": "empirical_rank",
+  "empirical_seed": 2026,
+  "empirical_generation_started_at": "2026-12-09T15:27:46.751902+00:00",
+  "empirical_generation_completed_at": "2026-12-10T12:35:30.785939+00:00",
+  "empirical_scoring_completed_at": "2026-12-10T13:01:16.768823+00:00"
 }

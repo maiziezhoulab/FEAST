@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from workflow import STUDY_DIR, check_job_provenance, check_run_config, declared_jobs, expected_job_path, job_id, load_config
+from workflow import STUDY_DIR, check_job_provenance, check_run_config, declared_jobs, expected_job_path, generation_method, job_id, load_config
 
 
 def main():
@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--config", type=Path, default=STUDY_DIR / "config_modeled.yaml")
     parser.add_argument("--output-root", type=Path, help="Write a separate reproduction with the same deposited inputs")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--skip-resampling", action="store_true",
+                        help="Finish after validating the FEAST scores. S4d–e use no resampling baseline.")
     args = parser.parse_args()
     source = args.feast_source.resolve()
     if (source / ".git").exists():
@@ -88,6 +90,9 @@ def main():
     if args.workers == 1:
         for job in jobs:
             run_job(job)
+    elif generation_method(config) == "empirical_reference":
+        with ThreadPoolExecutor(max_workers=args.workers) as workers:
+            list(workers.map(run_job, jobs))
     else:
         # Jobs that share fitted reference tables run in the same worker.
         by_reference = {}
@@ -102,10 +107,12 @@ def main():
             list(workers.map(run_reference, by_reference.values()))
     scores = results / "scores"
     if not scores.exists():
-        run("score.py", ["--generation-dir", generation, "--output-dir", scores], "score")
+        run("score.py", ["--generation-dir", generation, "--output-dir", scores, "--workers", args.workers], "score")
     validation = results / "study05_complete_validation.json"
     if not validation.exists():
-        run("validate.py", ["--all", "--output-dir", generation, "--scores-dir", scores, "--report", validation], "validate")
+        run("validate.py", ["--all", "--output-dir", generation, "--scores-dir", scores, "--report", validation, "--workers", args.workers], "validate")
+    if args.skip_resampling:
+        return
     comparison = results / "baselines/conditional_metric_comparison"
     if not comparison.exists():
         run("evaluate_resampling_metrics.py",

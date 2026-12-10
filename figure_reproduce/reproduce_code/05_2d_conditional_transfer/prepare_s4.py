@@ -1,15 +1,15 @@
-"""Prepare primary 2D diagnostics and the archived empirical sensitivity sweep for S4."""
+"""Prepare primary 2D diagnostics and the empirical sensitivity sweep for S4."""
 import argparse
 import json
 import os
 from pathlib import Path
-from shutil import copyfile
 
 import numpy as np
 import pandas as pd
 
 from conditional_resampling_baseline import selected_jobs
-from workflow import STUDY_DIR, TASK_IDENTITY, check_run_config, declared_jobs, expected_decoder, job_id, load_config
+from export_s4_sweep import read_sweep
+from workflow import STUDY_DIR, TASK_IDENTITY, check_run_config, declared_jobs, job_id, load_config
 
 IDENTITY = ["job_id", *TASK_IDENTITY]
 KEYS = ["job_id", "gene"]
@@ -38,10 +38,31 @@ def verify_scores(summary, per_gene):
     return computed[["n_finite_pearson","n_gene_rows"]]
 
 
-def prepare(zenodo, config_path, result_root=None, empirical_root=None):
+def compare_primary(primary, config, empirical):
+    data_types = {"source": str, "target": str}
+    empirical_config = load_config(empirical / "run_config.yaml")
+    empirical_version = str(empirical_config["required_feast_version"])
+    support_fields = ["target_candidate_spots", "target_retained_spots"]
+    empirical_support = pd.read_csv(empirical / "scores/support_audit.csv", dtype=data_types)
+    coverage = primary[TASK_IDENTITY + support_fields].merge(
+        empirical_support[TASK_IDENTITY + support_fields], on=TASK_IDENTITY,
+        suffixes=("_current", "_empirical"), validate="one_to_one")
+    assert len(coverage) == len(primary)
+    for field in support_fields:
+        np.testing.assert_array_equal(coverage[f"{field}_current"], coverage[f"{field}_empirical"])
+    empirical_summary = pd.read_csv(empirical / "scores/summary.csv", dtype=data_types)
+    compared = primary[IDENTITY + SCORE_FIELDS].merge(
+        empirical_summary[IDENTITY + SCORE_FIELDS], on=TASK_IDENTITY,
+        suffixes=("_current", "_empirical"), validate="one_to_one")
+    assert len(compared) == len(primary)
+    compared["feast_version_current"] = str(config["required_feast_version"])
+    compared["feast_version_empirical"] = empirical_version
+    return compared
+
+
+def prepare(zenodo, config_path, result_root=None, empirical_root=None, sweep_root=None):
     archived = zenodo / "results" / STUDY_DIR.name
     results = result_root or archived
-    empirical = empirical_root or archived
     output = results / "figure_s4"
     config = load_config(config_path)
     check_run_config(results / "run_config.yaml", config)
@@ -74,24 +95,6 @@ def prepare(zenodo, config_path, result_root=None, empirical_root=None):
                                tasks.target_retained_spots/tasks.target_candidate_spots, rtol=0, atol=1e-15)
     primary = tasks.loc[tasks.job_id.isin(primary_ids)].copy()
     assert len(primary) == len(primary_jobs) and primary.primary_setting.all()
-    empirical_config = load_config(empirical / "run_config.yaml")
-    empirical_version = str(empirical_config["required_feast_version"])
-    support_fields = ["target_candidate_spots", "target_retained_spots"]
-    empirical_support = pd.read_csv(empirical / "scores/support_audit.csv", dtype=data_types)
-    coverage = primary[TASK_IDENTITY + support_fields].merge(
-        empirical_support[TASK_IDENTITY + support_fields], on=TASK_IDENTITY,
-        suffixes=("_current", "_empirical"), validate="one_to_one")
-    assert len(coverage) == len(primary_jobs)
-    for field in support_fields:
-        np.testing.assert_array_equal(coverage[f"{field}_current"], coverage[f"{field}_empirical"])
-    empirical_summary = pd.read_csv(empirical / "scores/summary.csv", dtype=data_types)
-    compared = primary[IDENTITY + SCORE_FIELDS].merge(
-        empirical_summary[IDENTITY + SCORE_FIELDS], on=TASK_IDENTITY,
-        suffixes=("_current", "_empirical"), validate="one_to_one")
-    assert len(compared) == len(primary_jobs)
-    compared["feast_version_current"] = str(config["required_feast_version"])
-    compared["feast_version_empirical"] = empirical_version
-
     task_order = pd.DataFrame([{"direction":key, "task_group":group}
                               for group, directions in DIRECTIONS.items() for key in directions])
     primary = task_order.merge(primary, on="direction", validate="one_to_one")
@@ -107,20 +110,14 @@ def prepare(zenodo, config_path, result_root=None, empirical_root=None):
     assert len(primary_genes) == expected_primary_gene_rows
     primary_genes["pearson_defined"] = np.isfinite(primary_genes.pearson)
     finite = int(primary_genes.pearson_defined.sum())
-    ar_path = empirical / "figure_s4/ar_data.csv"
-    direction_rows = pd.read_csv(ar_path, dtype=data_types)
-    empirical_cross = [job for job in declared_jobs(empirical_config) if job.mode == "cross_slice"]
-    assert len(direction_rows) == len(empirical_cross)
-    assert set(direction_rows.job_id) == {job_id(empirical_config, job) for job in empirical_cross}
-    assert set(direction_rows.decode_method) == {expected_decoder(empirical_config)}
-    assert set(direction_rows.seed) == {empirical_config["public_seed"]}
+    direction_rows, sweep_metadata = read_sweep(sweep_root or archived / "empirical_sweep", zenodo)
 
     output.mkdir(parents=True, exist_ok=True)
     primary.to_csv(output / "task_summary.csv", index=False)
     primary_genes.to_csv(output / "gene_data.csv.gz", index=False)
-    if ar_path.resolve() != (output / "ar_data.csv").resolve():
-        copyfile(ar_path, output / "ar_data.csv")
-    compared.to_csv(output / "score_comparison.csv", index=False)
+    direction_rows.to_csv(output / "ar_data.csv", index=False)
+    if empirical_root is not None:
+        compare_primary(primary, config, empirical_root).to_csv(output / "score_comparison.csv", index=False)
     pd.DataFrame(exclusions).to_csv(output / "support_by_class.csv", index=False)
     fields = ["direction","target_retained_spots","target_candidate_spots","n_finite_pearson"]
     (output / "provenance.json").write_text(json.dumps({
@@ -129,8 +126,7 @@ def prepare(zenodo, config_path, result_root=None, empirical_root=None):
         "seed": config["public_seed"], "primary_assignment_randomness": config["primary_assignment_randomness"],
         "jobs": len(jobs), "primary_tasks": len(primary_jobs), "primary_gene_rows": len(primary_genes),
         "pearson_defined": finite, "pearson_undefined": len(primary_genes) - finite,
-        "empirical_sensitivity_source": os.path.relpath(ar_path, zenodo), "empirical_feast_version": empirical_version,
-        "fixed_seed_sensitivity_rows": len(direction_rows), "primary_support_matches_empirical": True,
+        **sweep_metadata,
         "task_support":primary[fields].to_dict("records"),
     },indent=2)+"\n")
 
@@ -141,5 +137,6 @@ if __name__ == "__main__":
     parser.add_argument("--config", type=Path, default=STUDY_DIR / "config_modeled.yaml")
     parser.add_argument("--results", type=Path)
     parser.add_argument("--empirical-results", type=Path)
+    parser.add_argument("--sweep-results", type=Path, help="Validated run used for panels S4d and S4e")
     args = parser.parse_args()
-    prepare(args.zenodo, args.config, args.results, args.empirical_results)
+    prepare(args.zenodo, args.config, args.results, args.empirical_results, args.sweep_results)

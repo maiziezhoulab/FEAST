@@ -15,8 +15,9 @@ Run each figure group in order. Check the study logs, validation outputs and can
 | S2 | `bash reproduce_code/rerun/figure_s2.sh` after the Figure 3 studies | `01_clustering/s2_preview` |
 | 4 and S3 | `bash reproduce_code/rerun/study04.sh` | `04_batch_effect_removal/figure04_preview` and `s3_preview` |
 | 5 policy pilots | `bash reproduce_code/rerun/study05.sh pilots` | `05_2d_conditional_transfer/pilots/comparison` |
+| S4d–e | `bash reproduce_code/rerun/study05.sh sweep` | `05_2d_conditional_transfer/empirical_sweep` |
 | 5c–e and S5 | `bash reproduce_code/rerun/study06.sh`, then `bash reproduce_code/rerun/study06_outputs.sh` | `06_3d_stack/figure05_preview` and `s5_preview` |
-| 5a–b, S4 and the full Figure 5 | `bash reproduce_code/rerun/study05.sh primary modeled` after the Study 06 previews | `05_2d_conditional_transfer/figure05_preview` and `s4_preview` |
+| 5a–b, S4 and the full Figure 5 | `bash reproduce_code/rerun/study05.sh primary modeled` after the empirical sweep and Study 06 previews | `05_2d_conditional_transfer/figure05_preview` and `s4_preview` |
 | 6 and 7 | Use the [Study 07 commands below](#study-07-source-checkout). | `07_3d_transfer/figure06_preview` and `figure07_preview` |
 
 Study 05 writes Figure 5a–b and S4 before assembling the full Figure 5 with the Study 06 panels.

@@ -1,4 +1,6 @@
 """Display the registered 2D matched-coordinate, Moran and support diagnostics."""
+import json
+
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
@@ -100,8 +102,13 @@ def coverage(fig, zenodo):
 
 
 def ar_curves(fig,zenodo,metric,title,ylabel,ticks,limits,legend):
+    ar = pd.read_csv(zenodo / DATA / "ar_data.csv", dtype={"source": str, "target": str}, float_precision="round_trip")
+    if "feast_version" in ar:
+        version = ar.feast_version.unique().item()
+    else:
+        version = json.loads((zenodo / DATA / "provenance.json").read_text())["empirical_feast_version"]
+    title = f"Empirical sensitivity (FEAST {version}) · {title}"
     text_at(fig,260,7,title,ha="center",va="top",weight="bold",size=10.3)
-    ar = pd.read_csv(zenodo / DATA / "ar_data.csv",dtype={"source":str,"target":str})
     for col,dataset in enumerate(("dlpfc","merfish")):
         part = ar.loc[ar.dataset.eq(dataset)]
         ax = axes_box(fig,44+256*col,36,205,69)
@@ -128,13 +135,13 @@ def ar_curves(fig,zenodo,metric,title,ylabel,ticks,limits,legend):
 
 def pearson_sensitivity(fig, zenodo):
     """Show fixed-seed coordinate agreement across the eight cross-section directions."""
-    ar_curves(fig,zenodo,"median_gene_pearson","Empirical sensitivity (FEAST 1.0.6) · Coordinate-wise agreement",
+    ar_curves(fig,zenodo,"median_gene_pearson","Coordinate-wise agreement",
               "Median gene r",[0,.04,.08],(-.008,.095),False)
 
 
 def moran_sensitivity(fig, zenodo):
     """Show fixed-seed Moran-profile agreement across the eight cross-section directions."""
-    ar_curves(fig,zenodo,"moran_corr","Empirical sensitivity (FEAST 1.0.6) · Spatial-profile agreement",
+    ar_curves(fig,zenodo,"moran_corr","Spatial-profile agreement",
               "Moran-profile r",[.5,.7,.9],(.5,.98),True)
 
 

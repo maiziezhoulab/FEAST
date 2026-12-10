@@ -9,6 +9,11 @@ archived="$ARCHIVED_RESULTS/$study"
 prior_parametric="$ARCHIVED_RESULTS/${study}_parametric_v1_1_0"
 
 case ${1:-} in
+    sweep)
+        logged "$results/logs/empirical_sweep.log" fp "$scripts/run_study.py" --feast-source "$FEAST" \
+            --source-revision "$FEAST_SOURCE_REVISION" --zenodo "$ZENODO" --config "$scripts/config_s4_empirical.yaml" \
+            --output-root "$results/empirical_sweep" --workers "${S4_WORKERS:-1}" --skip-resampling
+        ;;
     pilots)
         for policy in modeled observed; do
             config="$scripts/config_$policy.yaml"
@@ -65,5 +70,5 @@ case ${1:-} in
         pdftoppm -scale-to-x 840 -scale-to-y -1 -png -singlefile \
             "$preview/Figure5_3D_merfish.pdf" "$preview/Figure5_3D_merfish_420bp"
         ;;
-    *) printf 'Usage: bash %s {pilots|primary {modeled|observed}}\n' "$0" >&2; exit 2 ;;
+    *) printf 'Usage: bash %s {sweep|pilots|primary {modeled|observed}}\n' "$0" >&2; exit 2 ;;
 esac

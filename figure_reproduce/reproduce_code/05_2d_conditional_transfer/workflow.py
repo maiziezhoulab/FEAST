@@ -1,5 +1,6 @@
 """Shared input and execution helpers for clean Study 05 scripts."""
 from __future__ import annotations
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -83,14 +84,24 @@ def direction_id(job: Job) -> str:
 def job_id(config: dict[str, Any], job: Job) -> str:
     return f"{config['configuration_id']}-{job.mode}-{job.dataset}-{direction_id(job)}-ar-{job.assignment_randomness:.1f}"
 
+def map_jobs(function, *iterables, workers):
+    """Evaluate independent study jobs and yield results in their declared order."""
+    if workers == 1:
+        yield from map(function, *iterables)
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            yield from pool.map(function, *iterables)
+
+
 def declared_jobs(config: dict[str, Any]) -> list[Job]:
     jobs: list[Job] = []
     randomness_values = [float(value) for value in config['assignment_randomness']]
-    mask_randomness = float(config['mask_half']['assignment_randomness'])
     for dataset, dataset_config in config['datasets'].items():
         for source, target in dataset_config['directions']:
             jobs.extend((Job('cross_slice', str(dataset), str(source), str(target), randomness) for randomness in randomness_values))
-        jobs.extend((Job('mask_half', str(dataset), str(slice_id), str(slice_id), mask_randomness) for slice_id in dataset_config['slices']))
+        if 'mask_half' in config:
+            mask_randomness = float(config['mask_half']['assignment_randomness'])
+            jobs.extend((Job('mask_half', str(dataset), str(slice_id), str(slice_id), mask_randomness) for slice_id in dataset_config['slices']))
     if len(jobs) != int(config['expected_jobs']) or len(set(jobs)) != len(jobs):
         raise RuntimeError('declared Study 05 job matrix differs from expected_jobs')
     cross_count = sum((job.mode == 'cross_slice' for job in jobs))
